@@ -152,6 +152,18 @@ export default function Jigsaw({ day, image, pieces: pieceCount, solved, onSolve
   }, [dragging, bx, bw, areaW, pw, ph, totalH, cols, setPieces])
 
   const ready = areaW > 0 && aspect !== null && !!pieces && pieces.length === rows * cols
+  // iOS Safari can still start scrolling on a touched piece despite touch-action, so cancel
+  // touches that begin on a loose piece. Needs a native non-passive listener; React's is passive.
+  useEffect(() => {
+    const area = areaRef.current
+    if (!ready || !area) return
+    const onTouchStart = (e: TouchEvent) => {
+      if ((e.target as Element).closest?.('[data-piece]')) e.preventDefault()
+    }
+    area.addEventListener('touchstart', onTouchStart, { passive: false })
+    return () => area.removeEventListener('touchstart', onTouchStart)
+  }, [ready])
+
   const placedCount = pieces?.filter((p) => p.placed).length ?? 0
   // DOM order stays fixed (sorted by id) so a dragged element is never re-inserted, which would
   // break the drag in Firefox. Stacking comes from z-index: placed pieces under loose ones,
@@ -206,7 +218,7 @@ export default function Jigsaw({ day, image, pieces: pieceCount, solved, onSolve
                     key={p.id}
                     width={pw + 2 * margin}
                     height={ph + 2 * margin}
-                    className="pointer-events-none absolute overflow-visible"
+                    className={`pointer-events-none absolute overflow-visible ${p.placed ? '' : 'touch-none'}`}
                     style={{
                       zIndex: stack.get(p.id),
                       left: bx + p.x * bw - margin,
@@ -240,7 +252,8 @@ export default function Jigsaw({ day, image, pieces: pieceCount, solved, onSolve
                       stroke={p.placed ? 'rgb(255 255 255 / 0.15)' : 'rgb(255 255 255 / 0.55)'}
                       strokeWidth={1}
                       pointerEvents={p.placed ? 'none' : 'all'}
-                      className={p.placed ? '' : 'cursor-grab touch-none active:cursor-grabbing'}
+                      className={p.placed ? '' : 'cursor-grab active:cursor-grabbing'}
+                      data-piece
                       onPointerDown={(e) => onPointerDown(e, p)}
                     />
                   </svg>
