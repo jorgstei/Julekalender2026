@@ -5,6 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { MemoryRouter } from 'react-router'
 import App from './App.tsx'
 import { days } from './config/days.ts'
+import { questions } from './content/questions.ts'
 
 // Lets React know act() is available in this environment.
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -25,7 +26,10 @@ beforeAll(() => {
 let root: Root | null = null
 let container: HTMLDivElement
 
-async function render(path: string) {
+async function render(path: string, { passGates = true } = {}) {
+  // Most tests are about the puzzles, so pretend the door questions are already answered.
+  if (passGates)
+    for (const day of Object.keys(questions)) localStorage.setItem(`jk26:gate:${day}`, JSON.stringify({ passed: true, failures: 0, lockedUntil: 0 }))
   container = document.createElement('div')
   document.body.appendChild(container)
   root = createRoot(container)
@@ -73,6 +77,61 @@ describe('app smoke test', () => {
       if (d.type === 'murdoku') expect(el.textContent).toContain('Morderen er')
     })
   }
+
+  describe('door question', () => {
+    const answer = async (el: HTMLElement, text: string) => {
+      const input = el.querySelector('input[aria-label="Svar"]') as HTMLInputElement
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+      await act(async () => {
+        setter.call(input, text)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+      await act(async () => (el.querySelector('form') as HTMLFormElement).requestSubmit())
+    }
+
+    it('opens the door on a correct answer', async () => {
+      const el = await render('/luke/3', { passGates: false })
+      expect(el.textContent).toContain(questions[3].question)
+      await answer(el, 'inger lise')
+      expect(el.textContent).not.toContain(questions[3].question)
+      expect(el.textContent).toContain('Vannrett')
+    })
+
+    it('answers yes/no with buttons', async () => {
+      const el = await render('/luke/7', { passGates: false })
+      await act(async () => buttons('Ja')[0].click())
+      expect(el.textContent).toContain('1 forsøk igjen')
+      await act(async () => buttons('Nei')[0].click())
+      expect(el.textContent).not.toContain(questions[7].question)
+    })
+
+    it('picks dates as day / month / year', async () => {
+      const el = await render('/luke/8', { passGates: false })
+      const pick = async (label: string, value: string) => {
+        const select = el.querySelector(`select[aria-label="${label}"]`) as HTMLSelectElement
+        await act(async () => {
+          select.value = value
+          select.dispatchEvent(new Event('change', { bubbles: true }))
+        })
+      }
+      await pick('Dag', '01')
+      await pick('Måned', '05')
+      await pick('År', '2024')
+      await act(async () => (el.querySelector('form') as HTMLFormElement).requestSubmit())
+      expect(el.textContent).not.toContain(questions[8].question)
+    })
+
+    it('locks for five minutes after two wrong answers', async () => {
+      const el = await render('/luke/3', { passGates: false })
+      await answer(el, 'feil')
+      expect(el.textContent).toContain('1 forsøk igjen')
+      await answer(el, 'feil igjen')
+      expect(el.textContent).toContain('For mange feil svar')
+      expect(el.querySelector('input[aria-label="Svar"]')).toBeNull()
+      const saved = JSON.parse(localStorage.getItem('jk26:gate:3')!)
+      expect(saved.lockedUntil - Date.now()).toBeGreaterThan(4.9 * 60 * 1000)
+    })
+  })
 
   it('solves a sudoku through the number pad', async () => {
     const d = days.find((x) => x.type === 'sudoku')!

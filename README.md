@@ -16,13 +16,13 @@ npm run build      # production build in dist/
 
 Everything is configured in **`src/config/days.ts`**, one entry per day. Days without an entry show as "kommer snart".
 
-### Personal message
-Add `message: '...'` to a day. It's shown in the popup when that day is solved.
+### Door questions
+`src/content/questions.ts` has a question per day that must be answered before the puzzle shows. Two wrong answers lock the door for 5 minutes. Answers ignore case, spaces and hyphens, and allow one typo (for answers of 4+ characters). Types: `date` (day/month/year dropdowns), `text` (list of accepted answers), `contains` (answer must include a word), `number` (the number, optionally with "år", or a written-out word) and `choice` (buttons, e.g. Ja/Nei). Days without a question open directly. In preview mode there's a "Hopp over" button.
 
 ### Jigsaw images
-1. Put your image in `public/jigsaw/` (jpg/png/webp, roughly square works best, ~1000 px is plenty).
-2. Update `image: 'day02.jpg'` in `days.ts`. Or just give the file the same name as the placeholder (and change the extension in `days.ts`).
-3. Change `rows`/`cols` to make it easier or harder.
+1. Put your image in `public/jigsaw/` (jpg/png/webp, any shape; ~1500–2000 px on the long side is plenty).
+2. Update `image: 'day02.jpg'` in `days.ts`, or just overwrite the existing file with the same name.
+3. Change `pieces` to make it easier or harder. Rows and columns are picked automatically from the image's shape, so the pieces stay roughly square.
 
 ### Crosswords
 Edit `src/content/crosswords/dayNN.ts`. Each word is:

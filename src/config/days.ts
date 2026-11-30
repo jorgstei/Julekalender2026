@@ -1,7 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  Kalenderens innhold. Én oppføring per luke.
 //
-//  • message: hilsen som vises når luken er løst (valgfri)
 //  • jigsaw.image: filnavn i public/jigsaw/ – bytt bildet der
 //  • crossword: se src/content/crosswords/
 //  • Luker uten oppføring vises som «kommer snart».
@@ -18,7 +17,6 @@ import hytta from '../content/murdoku/hytta.ts'
 
 interface BaseDay {
   day: number
-  message?: string
 }
 
 export interface SudokuDay extends BaseDay {
@@ -31,8 +29,8 @@ export interface JigsawDay extends BaseDay {
   type: 'jigsaw'
   /** Filename inside public/jigsaw/. */
   image: string
-  rows: number
-  cols: number
+  /** Roughly how many pieces. Rows/columns are picked from the image shape so pieces stay square-ish. */
+  pieces: number
 }
 
 export interface CrosswordDay extends BaseDay {
@@ -48,15 +46,15 @@ export interface MurdokuDay extends BaseDay {
 export type Day = SudokuDay | JigsawDay | CrosswordDay | MurdokuDay
 
 export const days: Day[] = [
-  { day: 1, type: 'sudoku', ...easy, message: 'God første desember! ❤️ Her er en myk start på kalenderen.' },
-  { day: 2, type: 'jigsaw', image: 'day02.svg', rows: 3, cols: 3 },
+  { day: 1, type: 'sudoku', ...easy },
+  { day: 2, type: 'jigsaw', image: 'day02.jpg', pieces: 20 },
   { day: 3, type: 'crossword', crossword: crossword03 },
   { day: 4, type: 'murdoku', case: julebordet },
   { day: 5, type: 'sudoku', ...medium },
-  { day: 6, type: 'jigsaw', image: 'day06.svg', rows: 4, cols: 4 },
+  { day: 6, type: 'jigsaw', image: 'day06.jpg', pieces: 28 },
   { day: 7, type: 'crossword', crossword: crossword07 },
   { day: 8, type: 'murdoku', case: hytta },
-  { day: 9, type: 'jigsaw', image: 'day09.svg', rows: 5, cols: 5 },
+  { day: 9, type: 'jigsaw', image: 'day09.jpg', pieces: 35 },
   { day: 10, type: 'crossword', crossword: crossword10 },
 ]
 

@@ -6,11 +6,10 @@ const BITS = ['⭐', '❄️', '🎄', '❤️', '✨', '🎁']
 
 interface Props {
   day: number
-  message?: string
   onClose: () => void
 }
 
-export default function Reward({ day, message, onClose }: Props) {
+export default function Reward({ day, onClose }: Props) {
   const confetti = useMemo(
     () =>
       Array.from({ length: 36 }, (_, i) => ({
@@ -47,7 +46,7 @@ export default function Reward({ day, message, onClose }: Props) {
       <div className="relative w-full max-w-sm animate-pop rounded-3xl border-4 border-gull-400 bg-sno p-6 text-center text-gran-900 shadow-2xl">
         <div className="text-5xl">🎉</div>
         <h2 className="mt-2 font-display text-3xl font-extrabold text-jul-600">Luke {day} løst!</h2>
-        <p className="mt-4 text-lg leading-relaxed whitespace-pre-line">{message ?? 'Gratulerer! Godt jobbet 🎄'}</p>
+        <p className="mt-4 text-lg leading-relaxed">Gratulerer! Godt jobbet 🎄</p>
         <div className="mt-6 flex flex-col gap-2">
           <Link to="/" className="rounded-full bg-jul-600 px-5 py-3 font-bold text-sno hover:bg-jul-500">
             Tilbake til kalenderen

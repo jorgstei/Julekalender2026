@@ -6,7 +6,7 @@ import type { MurdokuCase } from '../../games/murdoku/model.ts'
 const hytta: MurdokuCase = {
   title: 'Drama på hytta',
   intro:
-    'Romjul på fjellet. Snøen lavet ned, og ingen kunne komme seg inn eller ut av hytta. Da Tante Ragnhild ikke kom ut av badstua, gikk noen for å se etter henne … Sju personer var på hytta. Hvem er morderen?',
+    'Romjul på fjellet. Snøen lavet ned, og ingen kunne komme seg inn eller ut av hytta. Da Ranveig ikke kom ut av badstua, var det Guro som først skjønte at noe var galt – og hun nekter å la noen dra hjem før saken er løst. Men kan hun stole på sine egne venner? Hvem er morderen?',
   rooms: [
     'SSSSKKK',
     'SSSSKKK',
@@ -34,24 +34,24 @@ const hytta: MurdokuCase = {
     '.c.gg.r',
   ],
   people: [
-    { id: 'fredrik', name: 'Fredrik', emoji: '🧑', clues: [{ kind: 'nextTo', object: 'teppe' }] },
-    { id: 'guro', name: 'Guro', emoji: '👩‍🦳', clues: [{ kind: 'on', object: 'stol' }] },
-    { id: 'henrik', name: 'Henrik', emoji: '👨', clues: [{ kind: 'inRoom', room: 'S' }] },
-    { id: 'ingrid', name: 'Ingrid', emoji: '👧', clues: [{ kind: 'inRoom', room: 'G' }] },
-    { id: 'jonas', name: 'Jonas', emoji: '🧑‍🦰', clues: [{ kind: 'nextTo', object: 'hylle' }] },
-    { id: 'kari', name: 'Kari', emoji: '👩‍🦱', clues: [{ kind: 'on', object: 'stol' }, { kind: 'nextTo', object: 'seng' }] },
-    { id: 'ragnhild', name: 'Tante Ragnhild', emoji: '👵', victim: true, clues: [{ kind: 'nextTo', object: 'benk' }, { kind: 'nextTo', object: 'plante' }] },
+    { id: 'magnus', name: 'Magnus', emoji: '🧔', clues: [{ kind: 'nextTo', object: 'teppe' }] },
+    { id: 'guro', name: 'Guro', emoji: '🕵️‍♀️', clues: [{ kind: 'on', object: 'stol' }] },
+    { id: 'christian', name: 'Christian', emoji: '👨', clues: [{ kind: 'inRoom', room: 'S' }] },
+    { id: 'emilie', name: 'Emilie', emoji: '👩‍🦰', clues: [{ kind: 'inRoom', room: 'G' }] },
+    { id: 'eirik', name: 'Eirik', emoji: '🧑‍🦰', clues: [{ kind: 'nextTo', object: 'hylle' }] },
+    { id: 'maria', name: 'Maria', emoji: '👩‍🦱', clues: [{ kind: 'on', object: 'stol' }, { kind: 'nextTo', object: 'seng' }] },
+    { id: 'ranveig', name: 'Ranveig', emoji: '👱‍♀️', victim: true, clues: [{ kind: 'nextTo', object: 'benk' }, { kind: 'nextTo', object: 'plante' }] },
   ],
   solution: {
-    fredrik: [0, 3],
+    magnus: [0, 3],
     guro: [1, 4],
-    henrik: [2, 0],
-    ragnhild: [3, 6],
-    ingrid: [4, 2],
-    jonas: [5, 5],
-    kari: [6, 1],
+    christian: [2, 0],
+    ranveig: [3, 6],
+    emilie: [4, 2],
+    eirik: [5, 5],
+    maria: [6, 1],
   },
-  murderer: 'jonas',
+  murderer: 'eirik',
 }
 
 export default hytta

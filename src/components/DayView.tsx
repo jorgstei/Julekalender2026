@@ -9,13 +9,15 @@ import Jigsaw from '../games/jigsaw/Jigsaw.tsx'
 import Crossword from '../games/crossword/Crossword.tsx'
 import Murdoku from '../games/murdoku/Murdoku.tsx'
 import Reward from './Reward.tsx'
+import Gate from './Gate.tsx'
+import { questions } from '../content/questions.ts'
 
 function Game({ config, ...props }: GameProps & { config: Day }) {
   switch (config.type) {
     case 'sudoku':
       return <Sudoku {...props} puzzle={config.puzzle} solution={config.solution} />
     case 'jigsaw':
-      return <Jigsaw {...props} image={config.image} rows={config.rows} cols={config.cols} />
+      return <Jigsaw {...props} image={config.image} pieces={config.pieces} />
     case 'crossword':
       return <Crossword {...props} data={config.crossword} />
     case 'murdoku':
@@ -43,6 +45,8 @@ export default function DayView() {
       setShowReward(true)
     }
   }
+
+  const game = <Game key={gameKey} config={config} day={day} solved={isSolved} onSolved={handleSolved} showAnswer={showAnswer} />
 
   const restart = () => {
     if (!confirm('Vil du starte dette puslespillet på nytt?')) return
@@ -78,19 +82,21 @@ export default function DayView() {
         <h1 className="font-display text-4xl font-extrabold">Luke {day}</h1>
       </header>
 
-      {isSolved && !showReward && (
-        <button
-          type="button"
-          onClick={() => setShowReward(true)}
-          className="mx-auto mb-5 block rounded-2xl border border-gull-400/50 bg-gran-950/40 px-4 py-2 text-sm font-semibold text-gull-200"
-        >
-          ⭐ Løst! Vis hilsenen igjen
-        </button>
+      {isSolved && (
+        <p className="mx-auto mb-5 w-fit rounded-2xl border border-gull-400/50 bg-gran-950/40 px-4 py-2 text-sm font-semibold text-gull-200">
+          ⭐ Løst!
+        </p>
       )}
 
-      <Game key={gameKey} config={config} day={day} solved={isSolved} onSolved={handleSolved} showAnswer={showAnswer} />
+      {questions[day] ? (
+        <Gate day={day} question={questions[day]}>
+          {game}
+        </Gate>
+      ) : (
+        game
+      )}
 
-      {showReward && <Reward day={day} message={config.message} onClose={() => setShowReward(false)} />}
+      {showReward && <Reward day={day} onClose={() => setShowReward(false)} />}
     </main>
   )
 }
