@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- PLASSHOLDER: bytt ut med eget bilde (jpg/png/webp) og oppdater filnavnet i src/config/days.ts -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf3e1"/>
+      <stop offset="1" stop-color="#f3d9b1"/>
+    </linearGradient>
+    <g id="flake" stroke="#c7d8ec" stroke-width="4" stroke-linecap="round">
+      <path d="M0 -22 V22 M-19 -11 L19 11 M-19 11 L19 -11"/>
+    </g>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g>
+    <use href="#flake" x="70" y="80"/><use href="#flake" x="720" y="110"/><use href="#flake" x="90" y="700"/>
+    <use href="#flake" x="700" y="720"/><use href="#flake" x="400" y="60"/><use href="#flake" x="60" y="400"/>
+    <use href="#flake" x="740" y="420"/>
+  </g>
+  <!-- gingerbread house -->
+  <rect x="200" y="360" width="400" height="320" rx="10" fill="#b8742f"/>
+  <path d="M160 380 L400 170 L640 380Z" fill="#8a4f1c"/>
+  <path d="M160 380 L400 170 L640 380" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+    <path d="M230 300 q20 20 40 0 q20 20 40 0"/>
+    <path d="M490 300 q20 20 40 0 q20 20 40 0"/>
+    <path d="M200 420 q25 25 50 0 q25 25 50 0 q25 25 50 0 q25 25 50 0 q25 25 50 0 q25 25 50 0 q25 25 50 0 q25 25 50 0"/>
+  </g>
+  <!-- door -->
+  <path d="M350 680 V560 a50 50 0 0 1 100 0 V680Z" fill="#d63a2f"/>
+  <circle cx="430" cy="620" r="7" fill="#f2c94c"/>
+  <!-- windows -->
+  <g>
+    <rect x="240" y="480" width="80" height="80" rx="6" fill="#ffd66b"/>
+    <path d="M280 480 V560 M240 520 H320" stroke="#fff" stroke-width="8"/>
+    <rect x="480" y="480" width="80" height="80" rx="6" fill="#ffd66b"/>
+    <path d="M520 480 V560 M480 520 H560" stroke="#fff" stroke-width="8"/>
+    <circle cx="400" cy="300" r="34" fill="#ffd66b"/>
+    <path d="M400 266 V334 M366 300 H434" stroke="#fff" stroke-width="7"/>
+  </g>
+  <!-- candies -->
+  <g>
+    <circle cx="230" cy="400" r="12" fill="#3b82c4"/><circle cx="300" cy="640" r="14" fill="#1f5238"/>
+    <circle cx="500" cy="640" r="14" fill="#d63a2f"/><circle cx="570" cy="400" r="12" fill="#f2c94c"/>
+    <circle cx="400" cy="200" r="12" fill="#d63a2f"/>
+  </g>
+  <!-- candy canes -->
+  <g stroke-width="16" fill="none" stroke-linecap="round">
+    <path d="M140 700 V560 a30 30 0 0 1 60 0" stroke="#fff"/>
+    <path d="M140 700 V560 a30 30 0 0 1 60 0" stroke="#d63a2f" stroke-dasharray="16 16"/>
+    <path d="M660 700 V560 a30 30 0 0 0 -60 0" stroke="#fff"/>
+    <path d="M660 700 V560 a30 30 0 0 0 -60 0" stroke="#d63a2f" stroke-dasharray="16 16"/>
+  </g>
+  <rect y="690" width="800" height="110" fill="#ffffff"/>
+  <path d="M0 690 Q200 670 400 690 T800 690" fill="#ffffff"/>
+  <text x="400" y="760" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#8a4f1c">Pepperkakehuset</text>
+  <text x="20" y="790" font-family="sans-serif" font-size="14" fill="#c9a37a">plassholder – bytt ut</text>
+</svg>

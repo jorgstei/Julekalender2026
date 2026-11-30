@@ -1,0 +1,96 @@
+import { useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router'
+import { GAME_NAMES, getDay, type Day } from '../config/days.ts'
+import { resetDay, useSolvedDays } from '../lib/progress.ts'
+import { isPreview, isUnlocked } from '../lib/unlock.ts'
+import type { GameProps } from '../games/types.ts'
+import Sudoku from '../games/sudoku/Sudoku.tsx'
+import Jigsaw from '../games/jigsaw/Jigsaw.tsx'
+import Crossword from '../games/crossword/Crossword.tsx'
+import Murdoku from '../games/murdoku/Murdoku.tsx'
+import Reward from './Reward.tsx'
+
+function Game({ config, ...props }: GameProps & { config: Day }) {
+  switch (config.type) {
+    case 'sudoku':
+      return <Sudoku {...props} puzzle={config.puzzle} solution={config.solution} />
+    case 'jigsaw':
+      return <Jigsaw {...props} image={config.image} rows={config.rows} cols={config.cols} />
+    case 'crossword':
+      return <Crossword {...props} data={config.crossword} />
+    case 'murdoku':
+      return <Murdoku {...props} data={config.case} />
+  }
+}
+
+export default function DayView() {
+  const day = Number(useParams().day)
+  const config = getDay(day)
+  const { solved, markSolved } = useSolvedDays()
+  const [showReward, setShowReward] = useState(false)
+  // Bumping the key remounts the game so it re-reads (now cleared) saved state.
+  const [gameKey, setGameKey] = useState(0)
+  const [showAnswer, setShowAnswer] = useState(false)
+
+  if (!config) return <Navigate to="/" replace state={{ toast: `Luke ${day} er ikke klar ennå 🎅` }} />
+  if (!isUnlocked(day)) return <Navigate to="/" replace state={{ toast: `Tålmodighet! Luke ${day} åpner ${day}. desember 🎁` }} />
+
+  const isSolved = solved.includes(day)
+
+  const handleSolved = () => {
+    if (!isSolved) {
+      markSolved(day)
+      setShowReward(true)
+    }
+  }
+
+  const restart = () => {
+    if (!confirm('Vil du starte dette puslespillet på nytt?')) return
+    resetDay(day)
+    setGameKey((k) => k + 1)
+  }
+
+  return (
+    <main className="mx-auto max-w-3xl px-4 pt-4 pb-16">
+      <nav className="mb-4 flex items-center justify-between">
+        <Link to="/" className="rounded-full bg-gran-950/40 px-4 py-2 text-sm font-bold text-sno/90 hover:bg-gran-950/60">
+          ← Kalender
+        </Link>
+        <div className="flex items-center gap-1">
+          {isPreview() && (
+            <button
+              type="button"
+              onClick={() => setShowAnswer((s) => !s)}
+              aria-pressed={showAnswer}
+              className={`rounded-full px-3 py-2 text-sm font-bold ${showAnswer ? 'bg-gull-400 text-gran-950' : 'text-gull-400 hover:text-gull-200'}`}
+            >
+              🔑 {showAnswer ? 'Skjul fasit' : 'Vis fasit'}
+            </button>
+          )}
+          <button type="button" onClick={restart} className="rounded-full px-3 py-2 text-sm font-semibold text-sno/60 hover:text-sno">
+            ↺ Start på nytt
+          </button>
+        </div>
+      </nav>
+
+      <header className="mb-5 text-center">
+        <p className="text-sm font-bold tracking-[0.25em] text-gull-400 uppercase">{GAME_NAMES[config.type]}</p>
+        <h1 className="font-display text-4xl font-extrabold">Luke {day}</h1>
+      </header>
+
+      {isSolved && !showReward && (
+        <button
+          type="button"
+          onClick={() => setShowReward(true)}
+          className="mx-auto mb-5 block rounded-2xl border border-gull-400/50 bg-gran-950/40 px-4 py-2 text-sm font-semibold text-gull-200"
+        >
+          ⭐ Løst! Vis hilsenen igjen
+        </button>
+      )}
+
+      <Game key={gameKey} config={config} day={day} solved={isSolved} onSolved={handleSolved} showAnswer={showAnswer} />
+
+      {showReward && <Reward day={day} message={config.message} onClose={() => setShowReward(false)} />}
+    </main>
+  )
+}

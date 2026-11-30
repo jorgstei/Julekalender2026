@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-gran-950: #081a11;
+  --color-gran-900: #0f2a1d;
+  --color-gran-800: #163d2a;
+  --color-gran-700: #1f5238;
+  --color-gran-600: #2b6b4a;
+  --color-jul-700: #8f1d17;
+  --color-jul-600: #b3261e;
+  --color-jul-500: #d63a2f;
+  --color-gull-500: #e0b33a;
+  --color-gull-400: #f2c94c;
+  --color-gull-200: #fbeec2;
+  --color-sno: #fdfaf3;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+
+  --animate-fall: fall linear infinite;
+  --animate-pop: pop 0.35s ease-out both;
+  --animate-glow: glow 2.4s ease-in-out infinite;
+  --animate-shake: shake 0.4s ease-in-out;
+
+  @keyframes fall {
+    from {
+      transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(360deg);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.85);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(242 201 76 / 0.0);
+    }
+    50% {
+      box-shadow: 0 0 18px 2px rgb(242 201 76 / 0.55);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-6px);
+    }
+    75% {
+      transform: translateX(6px);
+    }
+  }
+}
+
+html,
+body {
+  background: var(--color-gran-900);
+  color: var(--color-sno);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at top, var(--color-gran-700) 0%, transparent 60%),
+    var(--color-gran-900);
+  background-attachment: fixed;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

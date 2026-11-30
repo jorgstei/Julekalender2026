@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- PLASSHOLDER: bytt ut med eget bilde (jpg/png/webp) og oppdater filnavnet i src/config/days.ts -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a3a"/>
+      <stop offset="0.6" stop-color="#27427a"/>
+      <stop offset="1" stop-color="#6d7fb8"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="1" stop-color="#f3dd8c"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#sky)"/>
+  <circle cx="620" cy="150" r="70" fill="url(#moon)"/>
+  <circle cx="645" cy="135" r="62" fill="#1a2d5c" opacity="0.15"/>
+  <g fill="#fff">
+    <circle cx="80" cy="70" r="3"/><circle cx="190" cy="140" r="2"/><circle cx="300" cy="60" r="3"/>
+    <circle cx="420" cy="120" r="2"/><circle cx="510" cy="40" r="2.5"/><circle cx="740" cy="300" r="2"/>
+    <circle cx="120" cy="250" r="2"/><circle cx="350" cy="220" r="2.5"/><circle cx="760" cy="60" r="3"/>
+  </g>
+  <path d="M0 470 Q200 380 420 460 T800 430 V800 H0Z" fill="#c9d6ee"/>
+  <path d="M0 560 Q260 480 520 560 T800 540 V800 H0Z" fill="#e7eefb"/>
+  <path d="M0 660 Q300 600 800 660 V800 H0Z" fill="#ffffff"/>
+  <!-- houses -->
+  <g>
+    <rect x="110" y="470" width="150" height="120" fill="#b3261e"/>
+    <path d="M95 475 L185 395 L275 475Z" fill="#f6f6f6"/>
+    <rect x="135" y="500" width="35" height="35" fill="#ffd66b"/>
+    <rect x="200" y="500" width="35" height="35" fill="#ffd66b"/>
+    <rect x="170" y="545" width="30" height="45" fill="#5a2a18"/>
+    <rect x="440" y="500" width="120" height="100" fill="#1f5238"/>
+    <path d="M428 505 L500 440 L572 505Z" fill="#f6f6f6"/>
+    <rect x="462" y="525" width="30" height="30" fill="#ffd66b"/>
+    <rect x="510" y="525" width="30" height="30" fill="#ffd66b"/>
+  </g>
+  <!-- trees -->
+  <g fill="#163d2a">
+    <path d="M330 600 L370 480 L410 600Z"/><path d="M340 540 L370 450 L400 540Z"/>
+    <path d="M630 620 L680 470 L730 620Z"/><path d="M645 550 L680 440 L715 550Z"/>
+    <path d="M20 640 L55 540 L90 640Z"/>
+  </g>
+  <g fill="#fff" opacity="0.85">
+    <path d="M352 500 L370 470 L388 500Z"/><path d="M660 480 L680 450 L700 480Z"/>
+  </g>
+  <rect x="664" y="618" width="32" height="26" fill="#5a2a18"/>
+  <path d="M686 470 l6 -14 l6 14 l-15 -9 h18z" fill="#f2c94c"/>
+  <text x="400" y="760" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#163d2a">God jul! ✨</text>
+  <text x="20" y="790" font-family="sans-serif" font-size="14" fill="#6d7fb8">plassholder – bytt ut</text>
+</svg>
