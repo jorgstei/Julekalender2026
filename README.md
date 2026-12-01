@@ -7,7 +7,7 @@ Built with Vite + React + TypeScript + Tailwind. It is a static site with no bac
 
 ```sh
 npm install
-npm run dev        # http://localhost:5173/Julekalender2026/  (all doors open in dev)
+npm run dev        # http://localhost:5173/  (all doors open in dev)
 npm test           # checks that every puzzle is valid and solvable
 npm run build      # production build in dist/
 ```
@@ -56,9 +56,9 @@ Progress is stored in the browser's localStorage. "↺ Start på nytt" resets a 
 
 ## Deploy (GitHub Pages)
 
-1. Create a repo named **`Julekalender2026`** on GitHub (for a different name, change `base` in `vite.config.ts`).
+1. The site uses the custom domain in `public/CNAME` and is served from `/` (`base` in `vite.config.ts`). Without a custom domain, set `base` to `/<repo-name>/`.
 2. `git remote add origin … && git push -u origin main`
 3. On GitHub, go to **Settings → Pages → Source: GitHub Actions**.
-4. Every push to `main` runs the tests, builds and deploys. The site ends up at `https://<username>.github.io/Julekalender2026/`.
+4. Every push to `main` runs the tests, builds and deploys to https://guros-julekalender.no/. Do not use "Deploy from a branch" – that publishes the unbuilt source and gives a blank page.
 
 Note: the lock is client-side only, so someone who digs into the source code can find the answers. Don't send the link to anyone who would cheat 😉
