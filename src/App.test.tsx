@@ -5,7 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { MemoryRouter } from 'react-router'
 import App from './App.tsx'
 import { days } from './config/days.ts'
-import { questions } from './content/questions.ts'
+import { questions, withAnswer } from './content/questions.ts'
 
 // Lets React know act() is available in this environment.
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -89,23 +89,31 @@ describe('app smoke test', () => {
       await act(async () => (el.querySelector('form') as HTMLFormElement).requestSubmit())
     }
 
+    // The real answers are encrypted, so these tests decrypt them rather than spell them out.
     it('opens the door on a correct answer', async () => {
+      const q = withAnswer(3)
+      if (q.type !== 'text') throw new Error('expected a text question')
       const el = await render('/luke/3', { passGates: false })
-      expect(el.textContent).toContain(questions[3].question)
-      await answer(el, 'inger lise')
-      expect(el.textContent).not.toContain(questions[3].question)
+      expect(el.textContent).toContain(q.question)
+      await answer(el, q.answers[0].toLowerCase())
+      expect(el.textContent).not.toContain(q.question)
       expect(el.textContent).toContain('Vannrett')
     })
 
     it('answers yes/no with buttons', async () => {
+      const q = withAnswer(7)
+      if (q.type !== 'choice') throw new Error('expected a choice question')
       const el = await render('/luke/7', { passGates: false })
-      await act(async () => buttons('Ja')[0].click())
+      await act(async () => buttons(q.options.find((o) => o !== q.answer)!)[0].click())
       expect(el.textContent).toContain('1 forsøk igjen')
-      await act(async () => buttons('Nei')[0].click())
+      await act(async () => buttons(q.answer)[0].click())
       expect(el.textContent).not.toContain(questions[7].question)
     })
 
     it('picks dates as day / month / year', async () => {
+      const q = withAnswer(8)
+      if (q.type !== 'date') throw new Error('expected a date question')
+      const [y, m, d] = q.answer.split('-')
       const el = await render('/luke/8', { passGates: false })
       const pick = async (label: string, value: string) => {
         const select = el.querySelector(`select[aria-label="${label}"]`) as HTMLSelectElement
@@ -114,9 +122,9 @@ describe('app smoke test', () => {
           select.dispatchEvent(new Event('change', { bubbles: true }))
         })
       }
-      await pick('Dag', '01')
-      await pick('Måned', '05')
-      await pick('År', '2024')
+      await pick('Dag', d)
+      await pick('Måned', m)
+      await pick('År', y)
       await act(async () => (el.querySelector('form') as HTMLFormElement).requestSubmit())
       expect(el.textContent).not.toContain(questions[8].question)
     })

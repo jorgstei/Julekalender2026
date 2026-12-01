@@ -12,6 +12,11 @@ export type Question =
   /** One button per option; `answer` is the right one. */
   | { question: string; type: 'choice'; options: string[]; answer: string }
 
+/** What the page shows before answering; the answer fields are stored encrypted. */
+export type DoorQuestion =
+  | { question: string; type: 'date' | 'text' | 'contains' | 'number' }
+  | { question: string; type: 'choice'; options: string[] }
+
 /** Lowercase and drop hyphens and whitespace: "Inger-Lise" → "ingerlise". */
 export function normalize(s: string): string {
   return s.toLocaleLowerCase('nb').replace(/[\s\-‐–—]+/g, '')

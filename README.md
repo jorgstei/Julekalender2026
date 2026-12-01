@@ -19,6 +19,12 @@ Everything is configured in **`src/config/days.ts`**, one entry per day. Days wi
 ### Door questions
 `src/content/questions.ts` has a question per day that must be answered before the puzzle shows. Two wrong answers lock the door for 5 minutes. Answers ignore case, spaces and hyphens, and allow one typo (for answers of 4+ characters). Types: `date` (day/month/year dropdowns), `text` (list of accepted answers), `contains` (answer must include a word), `number` (the number, optionally with "år", or a written-out word) and `choice` (buttons, e.g. Ja/Nei). Days without a question open directly. In preview mode there's a "Hopp over" button.
 
+The answers are kept encrypted so they can't be read on GitHub or in the page source (it's obfuscation, since the key is in the code too):
+- The questions themselves are in `src/content/questions.ts`. The answers are in **`src/content/answers.local.json`**, which is gitignored and only exists on your machine.
+- After changing answers, run `npm run answers:encrypt`. It writes `src/content/answers.encrypted.ts`, which is the file you commit.
+- On a new machine, `npm run answers:decrypt` recreates `answers.local.json` from the encrypted file.
+- Fields per type: `date` → `{ "answer": "2024-05-01" }`, `text` → `{ "answers": [...] }`, `contains` → `{ "words": [...] }`, `number` → `{ "answer": 23, "words": ["tjuetre"] }`, `choice` → `{ "answer": "Nei" }` (the options stay in `questions.ts`). `npm test` checks that every question has a valid answer.
+
 ### Jigsaw images
 1. Put your image in `public/jigsaw/` (jpg/png/webp, any shape; ~1500–2000 px on the long side is plenty).
 2. Update `image: 'day02.jpg'` in `days.ts`, or just overwrite the existing file with the same name.

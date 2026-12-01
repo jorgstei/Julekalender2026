@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import { isCorrect, type Question } from '../lib/answers.ts'
+import { withAnswer } from '../content/questions.ts'
+import { isCorrect, type DoorQuestion } from '../lib/answers.ts'
 import { usePersistentState } from '../lib/progress.ts'
 import { isPreview } from '../lib/unlock.ts'
 
@@ -18,7 +19,7 @@ interface GateState {
 
 interface Props {
   day: number
-  question: Question
+  question: DoorQuestion
   children: ReactNode
 }
 
@@ -83,7 +84,7 @@ export default function Gate({ day, question, children }: Props) {
 
   const check = (value: string) => {
     if (locked || !value.trim()) return
-    if (isCorrect(question, value)) {
+    if (isCorrect(withAnswer(day), value)) {
       setState({ passed: true, failures: 0, lockedUntil: 0 })
       return
     }

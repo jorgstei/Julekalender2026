@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Plaintext door answers (the encrypted copy is committed)
+src/content/answers.local.json
