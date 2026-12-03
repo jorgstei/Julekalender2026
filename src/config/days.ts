@@ -3,17 +3,21 @@
 //
 //  • jigsaw.image: filnavn i public/jigsaw/ – bytt bildet der
 //  • crossword: se src/content/crosswords/
+//  • queens: se src/content/queens/ (lag nye med `node scripts/queens.ts 8`)
 //  • Luker uten oppføring vises som «kommer snart».
 // ─────────────────────────────────────────────────────────────
 
 import type { CrosswordData } from '../games/crossword/model.ts'
 import type { MurdokuCase } from '../games/murdoku/model.ts'
+import type { QueensPuzzle } from '../games/queens/model.ts'
 import { easy, medium } from '../content/sudoku/puzzles.ts'
 import crossword03 from '../content/crosswords/day03.ts'
 import crossword07 from '../content/crosswords/day07.ts'
 import crossword10 from '../content/crosswords/day10.ts'
 import julebordet from '../content/murdoku/julebordet.ts'
 import hytta from '../content/murdoku/hytta.ts'
+import queens11 from '../content/queens/day11.ts'
+import queens14 from '../content/queens/day14.ts'
 
 interface BaseDay {
   day: number
@@ -43,7 +47,12 @@ export interface MurdokuDay extends BaseDay {
   case: MurdokuCase
 }
 
-export type Day = SudokuDay | JigsawDay | CrosswordDay | MurdokuDay
+export interface QueensDay extends BaseDay {
+  type: 'queens'
+  puzzle: QueensPuzzle
+}
+
+export type Day = SudokuDay | JigsawDay | CrosswordDay | MurdokuDay | QueensDay
 
 export const days: Day[] = [
   { day: 1, type: 'sudoku', ...easy },
@@ -56,6 +65,8 @@ export const days: Day[] = [
   { day: 8, type: 'murdoku', case: hytta },
   { day: 9, type: 'jigsaw', image: 'day09.jpg', pieces: 35 },
   { day: 10, type: 'crossword', crossword: crossword10 },
+  { day: 11, type: 'queens', puzzle: queens11 },
+  { day: 14, type: 'queens', puzzle: queens14 },
 ]
 
 export const TOTAL_DOORS = 24
@@ -67,4 +78,5 @@ export const GAME_NAMES: Record<Day['type'], string> = {
   jigsaw: 'Puslespill',
   crossword: 'Kryssord',
   murdoku: 'Murdoku',
+  queens: 'Dronninger',
 }

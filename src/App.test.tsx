@@ -177,6 +177,21 @@ describe('app smoke test', () => {
     expect(el.textContent).toContain(`Luke ${d.day} løst!`)
   })
 
+  it('solves a queens puzzle by tapping each queen cell twice', async () => {
+    const d = days.find((x) => x.type === 'queens')!
+    if (d.type !== 'queens') return
+    const el = await render(`/luke/${d.day}`)
+    const cell = (r: number, c: number) =>
+      el.querySelector(`button[aria-label^="Rad ${r + 1}, kolonne ${c + 1}"]`) as HTMLButtonElement
+    for (const [r, c] of d.puzzle.solution.entries()) {
+      await act(async () => cell(r, c).click())
+      expect(cell(r, c).ariaLabel).toContain('kryss')
+      await act(async () => cell(r, c).click())
+      expect(cell(r, c).ariaLabel).toContain('dronning')
+    }
+    expect(el.textContent).toContain(`Luke ${d.day} løst!`)
+  })
+
   it('accepts typing in the crossword', async () => {
     const d = days.find((x) => x.type === 'crossword')!
     if (d.type !== 'crossword') return

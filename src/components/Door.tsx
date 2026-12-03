@@ -3,7 +3,7 @@ import { getDay } from '../config/days.ts'
 
 export type DoorState = 'locked' | 'open' | 'solved' | 'soon'
 
-const GAME_ICONS = { sudoku: '🔢', jigsaw: '🧩', crossword: '✏️', murdoku: '🔎' }
+const GAME_ICONS = { sudoku: '🔢', jigsaw: '🧩', crossword: '✏️', murdoku: '🔎', queens: '👑' }
 
 // A little colour variety, like printed calendar doors.
 const TINTS = ['bg-jul-600', 'bg-gran-700', 'bg-jul-700', 'bg-gran-600']

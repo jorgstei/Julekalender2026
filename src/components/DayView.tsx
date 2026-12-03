@@ -8,6 +8,7 @@ import Sudoku from '../games/sudoku/Sudoku.tsx'
 import Jigsaw from '../games/jigsaw/Jigsaw.tsx'
 import Crossword from '../games/crossword/Crossword.tsx'
 import Murdoku from '../games/murdoku/Murdoku.tsx'
+import Queens from '../games/queens/Queens.tsx'
 import Reward from './Reward.tsx'
 import Gate from './Gate.tsx'
 import { questions } from '../content/questions.ts'
@@ -22,6 +23,8 @@ function Game({ config, ...props }: GameProps & { config: Day }) {
       return <Crossword {...props} data={config.crossword} />
     case 'murdoku':
       return <Murdoku {...props} data={config.case} />
+    case 'queens':
+      return <Queens {...props} puzzle={config.puzzle} />
   }
 }
 
@@ -32,6 +35,8 @@ export default function DayView() {
   const [showReward, setShowReward] = useState(false)
   // Bumping the key remounts the game so it re-reads (now cleared) saved state.
   const [gameKey, setGameKey] = useState(0)
+  // After a restart the day stays solved (star, calendar), but the game itself must be playable again.
+  const [replaying, setReplaying] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
 
   if (!config) return <Navigate to="/" replace state={{ toast: `Luke ${day} er ikke klar ennå 🎅` }} />
@@ -46,11 +51,11 @@ export default function DayView() {
     }
   }
 
-  const game = <Game key={gameKey} config={config} day={day} solved={isSolved} onSolved={handleSolved} showAnswer={showAnswer} />
+  const game = <Game key={gameKey} config={config} day={day} solved={isSolved && !replaying} onSolved={handleSolved} showAnswer={showAnswer} />
 
   const restart = () => {
-    if (!confirm('Vil du starte dette puslespillet på nytt?')) return
     resetDay(day)
+    setReplaying(true)
     setGameKey((k) => k + 1)
   }
 

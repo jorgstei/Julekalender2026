@@ -4,6 +4,7 @@ import { days } from './days.ts'
 import { countSolutions, isValidSolution } from '../games/sudoku/solver.ts'
 import { validate } from '../games/crossword/model.ts'
 import { findMurderer, isWalkable, personSatisfied, solve } from '../games/murdoku/model.ts'
+import * as queens from '../games/queens/model.ts'
 
 describe('days', () => {
   it('has unique day numbers between 1 and 24', () => {
@@ -32,6 +33,31 @@ describe('days', () => {
       if (d.type === 'jigsaw') {
         it('has an image in public/jigsaw/', () => {
           expect(existsSync(new URL(`../../public/jigsaw/${d.image}`, import.meta.url))).toBe(true)
+        })
+      }
+
+      if (d.type === 'queens') {
+        const { regions, solution } = d.puzzle
+        const n = regions.length
+        it('has n rows of n cells in n connected regions', () => {
+          for (const row of regions) expect(row).toHaveLength(n)
+          const ids = [...new Set(regions.join(''))]
+          expect(ids).toHaveLength(n)
+          for (const ch of ids) {
+            const cells = [...regions.join('')].flatMap((x, k) => (x === ch ? [k] : []))
+            const seen = new Set([cells[0]])
+            const stack = [cells[0]]
+            while (stack.length) {
+              const k = stack.pop()!
+              for (const j of [k - n, k + n, k % n ? k - 1 : -1, (k + 1) % n ? k + 1 : -1])
+                if (cells.includes(j) && !seen.has(j)) seen.add(j), stack.push(j)
+            }
+            expect(seen.size).toBe(cells.length)
+          }
+        })
+        it('has exactly one solution, reachable without guessing', () => {
+          expect(queens.solve(regions, 2)).toEqual([solution])
+          expect(queens.solvableByLogic(regions)).toBe(true)
         })
       }
 
