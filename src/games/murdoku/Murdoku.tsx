@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { usePersistentState } from '../../lib/progress.ts'
 import type { GameProps } from '../types.ts'
-import { clueText, colLabel, isWalkable, OBJECT_CODES, objectAt, OBJECTS, type MurdokuCase, type Placement } from './model.ts'
+import { clueText, colLabel, isWalkable, OBJECT_CODES, objectAt, OBJECTS, type MurdokuCase, type ObjectKey, type Placement } from './model.ts'
 
 interface Props extends GameProps {
   data: MurdokuCase
@@ -20,6 +20,27 @@ const BLOCKED_BG = 'repeating-linear-gradient(-45deg, rgb(15 42 29 / 0.38) 0 3px
 const RUG_BG = 'repeating-linear-gradient(45deg, rgb(179 38 30 / 0.28) 0 4px, transparent 4px 9px)'
 
 const ROOM_TINTS = ['#f6e3c5', '#d9ead3', '#d6e4f0', '#f4d6d6', '#e6dcf0', '#f3efc8', '#d5ece9', '#efd9c9']
+
+// A wooden table, sized 1em so it scales with the cell's font size like the emojis do.
+function TableIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" className="inline-block">
+      <g stroke="#4a2a12" strokeWidth="0.6" strokeLinejoin="round">
+        <rect x="6.3" y="8" width="1.8" height="10" fill="#7a4a24" />
+        <rect x="15.9" y="8" width="1.8" height="10" fill="#7a4a24" />
+        <polygon points="5,5.5 19,5.5 22.5,10 1.5,10" fill="#d0925a" />
+        <rect x="1.5" y="10" width="21" height="2.6" fill="#9a5f2e" />
+        <rect x="2.8" y="12.6" width="2.3" height="8.4" fill="#8b5329" />
+        <rect x="18.9" y="12.6" width="2.3" height="8.4" fill="#8b5329" />
+      </g>
+    </svg>
+  )
+}
+
+/** The icon drawn for an object: an emoji, or an SVG where no emoji exists. */
+function objectIcon(obj: ObjectKey) {
+  return obj === 'bord' ? <TableIcon /> : OBJECTS[obj].emoji || null
+}
 
 export default function Murdoku({ day, data, solved, onSolved, showAnswer }: Props) {
   const n = data.rooms.length
@@ -83,12 +104,12 @@ export default function Murdoku({ day, data, solved, onSolved, showAnswer }: Pro
     }
     if (!isWalkable(data, r, c)) {
       const obj = objectAt(data, r, c)!
-      setBlockedMsg(`Ingen kan stå på ${OBJECTS[obj].noun} ${OBJECTS[obj].emoji}`)
+      setBlockedMsg(`Ingen kan stå på ${OBJECTS[obj].noun} ${OBJECTS[obj].emoji}`.trim())
       return
     }
     const occupant = whoAt(r, c)
-    if (occupant && (!selected || occupant === selected)) {
-      // Tapping a placed person picks them back up.
+    if (occupant) {
+      // Tapping a placed person removes them and selects them again.
       update((s) => {
         const { [occupant]: _removed, ...rest } = s.placement
         return { placement: rest }
@@ -98,11 +119,10 @@ export default function Murdoku({ day, data, solved, onSolved, showAnswer }: Pro
     }
     if (!selected) return
     update((s) => {
-      const rest = Object.fromEntries(Object.entries(s.placement).filter(([id]) => id !== selected && id !== occupant))
-      return { placement: { ...rest, [selected]: [r, c] }, marks: s.marks.filter((m) => m !== k) }
+      return { placement: { ...s.placement, [selected]: [r, c] }, marks: s.marks.filter((m) => m !== k) }
     })
     // Select the next person who still needs a spot.
-    const next = data.people.find((p) => p.id !== selected && !placement[p.id] && p.id !== occupant)
+    const next = data.people.find((p) => p.id !== selected && !placement[p.id])
     setSelected(next?.id ?? null)
   }
 
@@ -179,11 +199,11 @@ export default function Murdoku({ day, data, solved, onSolved, showAnswer }: Pro
                       blocked ? ' (opptatt)' : ''
                     }${who ? `, ${person(who).name}` : ''}`}
                   >
-                    {obj && OBJECTS[obj].emoji && (
+                    {obj && objectIcon(obj) && (
                       <span
-                        className={who || ghost ? 'absolute right-0.5 bottom-0.5 text-[0.42em]' : ''}
+                        className={`flex ${who || ghost ? 'absolute right-0.5 bottom-0.5 text-[0.42em]' : ''}`}
                       >
-                        {OBJECTS[obj].emoji}
+                        {objectIcon(obj)}
                       </span>
                     )}
                     {who && !ghost && <span className="relative drop-shadow-md">{person(who).emoji}</span>}
@@ -218,8 +238,8 @@ export default function Murdoku({ day, data, solved, onSolved, showAnswer }: Pro
             </span>
             {objectsOnMap.walkable.map((o) => (
               <span key={o.key} className="flex items-center gap-1">
-                {o.emoji ? (
-                  <span className="text-base leading-none">{o.emoji}</span>
+                {objectIcon(o.key) ? (
+                  <span className="text-base leading-none">{objectIcon(o.key)}</span>
                 ) : (
                   <span className="inline-block h-4 w-4 rounded-sm border border-gran-950/40 bg-sno" style={{ backgroundImage: RUG_BG }} />
                 )}
@@ -235,7 +255,7 @@ export default function Murdoku({ day, data, solved, onSolved, showAnswer }: Pro
                   className="inline-flex h-5 w-5 items-center justify-center rounded-sm bg-sno text-sm leading-none"
                   style={{ backgroundImage: BLOCKED_BG }}
                 >
-                  {o.emoji}
+                  {objectIcon(o.key)}
                 </span>
                 {o.key}
               </span>

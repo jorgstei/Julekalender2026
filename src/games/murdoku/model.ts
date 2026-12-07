@@ -37,7 +37,8 @@ export const OBJECTS: Record<ObjectKey, ObjectInfo> = {
   sofa: { emoji: '🛋️', walkable: true, on: 'satt i sofaen', noun: 'sofaen' },
   seng: { emoji: '🛏️', walkable: true, on: 'lå i en seng', noun: 'en seng' },
   teppe: { emoji: '', walkable: true, on: 'sto på et teppe', noun: 'et teppe' },
-  bord: { emoji: '🍽️', walkable: false, on: '', noun: 'et bord' },
+  // No table emoji exists; Murdoku.tsx draws it as an SVG instead.
+  bord: { emoji: '', walkable: false, on: '', noun: 'et bord' },
   plante: { emoji: '🪴', walkable: false, on: '', noun: 'en plante' },
   juletre: { emoji: '🎄', walkable: false, on: '', noun: 'juletreet' },
   hylle: { emoji: '📚', walkable: false, on: '', noun: 'en bokhylle' },
