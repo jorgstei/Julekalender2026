@@ -10,4 +10,5 @@ export const encryptedAnswers: Record<number, string> = {
   8: 'Gtep7RwM9/GnyzK90dNZf9n9FW5Jy5g=',
   9: '7Ai03hlSBnPj8Cpw1x6rgxQCYW+IRx+l7yy03ha7P9H1GQFrJJnavWT8er91rwZTbXIFwqwQ',
   10: 'H5+UWKCn3Vu/P1KxbEFKHui5jzvNtwkg3HSPoFh+6y7tg9M=',
+  11: 'A0wfOujJb8VdY2LFnSneT2FY8j/hTA==',
 }

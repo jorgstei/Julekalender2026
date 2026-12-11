@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { ReactNode, RefObject } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { GAME_NAMES, getDay, type Day } from '../config/days.ts'
 import { resetDay, useSolvedDays } from '../lib/progress.ts'
@@ -12,6 +13,7 @@ import Queens from '../games/queens/Queens.tsx'
 import Reward from './Reward.tsx'
 import Gate from './Gate.tsx'
 import { questions } from '../content/questions.ts'
+import { formatTime, useAttemptTimer } from '../lib/timer.ts'
 
 function Game({ config, ...props }: GameProps & { config: Day }) {
   switch (config.type) {
@@ -28,6 +30,39 @@ function Game({ config, ...props }: GameProps & { config: Day }) {
   }
 }
 
+/**
+ * Shows the clock above the game. It mounts inside the door question, so the clock only
+ * starts once the puzzle is visible. `children` keeps its identity between ticks, so the
+ * game itself doesn't re-render every second.
+ */
+function Timed({ day, active, finishRef, children }: { day: number; active: boolean; finishRef: RefObject<() => void>; children: ReactNode }) {
+  const { elapsed, done, running, best, newBest, finish } = useAttemptTimer(day, active)
+  useEffect(() => {
+    finishRef.current = finish
+  }, [finishRef, finish])
+
+  const showClock = running || done
+  return (
+    <>
+      {(showClock || best !== null) && (
+        <p className="mx-auto mb-4 flex w-fit items-center gap-3 rounded-full bg-gran-950/40 px-4 py-1.5 text-sm font-semibold tabular-nums">
+          {showClock && (
+            <span className={done ? 'text-gull-200' : 'text-sno/90'} aria-label="Tid">
+              ⏱ {formatTime(elapsed)}
+            </span>
+          )}
+          {best !== null && (
+            <span className="text-sno/60">
+              {newBest ? <span className="font-bold text-gull-400">🏆 Ny rekord!</span> : <>Beste tid: {formatTime(best)}</>}
+            </span>
+          )}
+        </p>
+      )}
+      {children}
+    </>
+  )
+}
+
 export default function DayView() {
   const day = Number(useParams().day)
   const config = getDay(day)
@@ -38,6 +73,8 @@ export default function DayView() {
   // After a restart the day stays solved (star, calendar), but the game itself must be playable again.
   const [replaying, setReplaying] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
+  // Set by <Timed>; stops the clock when the game reports it is solved.
+  const finishTimer = useRef<() => void>(() => {})
 
   if (!config) return <Navigate to="/" replace state={{ toast: `Luke ${day} er ikke klar ennå 🎅` }} />
   if (!isUnlocked(day)) return <Navigate to="/" replace state={{ toast: `Tålmodighet! Luke ${day} åpner ${day}. desember 🎁` }} />
@@ -45,13 +82,19 @@ export default function DayView() {
   const isSolved = solved.includes(day)
 
   const handleSolved = () => {
+    finishTimer.current()
     if (!isSolved) {
       markSolved(day)
       setShowReward(true)
     }
   }
 
-  const game = <Game key={gameKey} config={config} day={day} solved={isSolved && !replaying} onSolved={handleSolved} showAnswer={showAnswer} />
+  const playing = !isSolved || replaying
+  const game = (
+    <Timed key={gameKey} day={day} active={playing} finishRef={finishTimer}>
+      <Game config={config} day={day} solved={!playing} onSolved={handleSolved} showAnswer={showAnswer} />
+    </Timed>
+  )
 
   const restart = () => {
     resetDay(day)

@@ -17,6 +17,7 @@ export const questions: Record<number, DoorQuestion> = {
   8: { type: 'date', question: 'Hvilken dag flyttet vi inn i Frysjaveien?' },
   9: { type: 'contains', question: 'Hvor var den første festen du var med på?' },
   10: { type: 'text', question: 'Hva heter ølen som Jørgen oppdaget på Pstereo?' },
+  11: { type: 'text', question: 'Hvor skal vi i dag?' },
 }
 
 /** The day's question together with its decrypted answer. */

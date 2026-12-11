@@ -50,7 +50,8 @@ export function useSolvedDays() {
   return { solved, markSolved }
 }
 
-/** Clears saved state for one day (used by the "start på nytt" button). */
+/** Clears saved state for one day (used by the "start på nytt" button). The best time is kept. */
 export function resetDay(day: number) {
   remove(`day:${day}`)
+  remove(`timer:${day}`)
 }

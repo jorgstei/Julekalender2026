@@ -154,6 +154,13 @@ describe('app smoke test', () => {
       await act(async () => pad.click())
     }
     expect(el.textContent).toContain(`Luke ${d.day} løst!`)
+    // The time is kept as the best one, and survives a restart.
+    const best = JSON.parse(localStorage.getItem(`jk26:best:${d.day}`)!)
+    expect(typeof best).toBe('number')
+    expect(el.textContent).toContain('Ny rekord!')
+    await act(async () => buttons('Start på nytt')[0].click())
+    expect(localStorage.getItem(`jk26:best:${d.day}`)).toBe(String(best))
+    expect(el.textContent).toContain('Beste tid')
   })
 
   it('solves a murdoku by placing people and accusing the murderer', async () => {
